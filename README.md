@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme-cover.webp" alt="ChatGPT Sentiment Analysis cover" width="100%" />
+<img src="assets/chatgpt-sentiment-analysis-cover.png" alt="ChatGPT Sentiment Analysis cover" width="100%" />
 
 # ChatGPT Sentiment Analysis
 
