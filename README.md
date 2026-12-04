@@ -1,219 +1,183 @@
+<div align="center">
+
+<img src="assets/readme-cover.webp" alt="ChatGPT Sentiment Analysis cover" width="100%" />
+
 # ChatGPT Sentiment Analysis
 
-This project aims to perform sentiment analysis on tweets related to ChatGPT, a popular language model developed by OpenAI. The dataset used for training and testing consists of 219,293 tweets collected over a month. Each tweet is classified as positive ("good"), negative ("bad"), or ("neutral").
+**Deep-learning sentiment classifier for 219K tweets about ChatGPT, comparing CNN and Bi-LSTM models with GloVe embeddings.**
 
-## Project Objectives
-
-The main objectives of this project are as follows:
-
-1. Practice text classification using machine learning classification models and word embeddings.
-2. Develop a sentiment analysis classifier for ChatGPT tweets.
-3. Evaluate the performance of the classifier on a testing set.
-4. Allow users to input new tweets and predict their sentiment using the trained model.
-5. Compare and analyze the performance of different classification models (CNN, LSTM) with varying hyperparameters.
-
-## Dataset
-
-The dataset used for training the sentiment analysis model consists of 219,293 tweets collected over a month. Each tweet is labeled with one of the following sentiments:
-
-- Positive: Tweets expressing positive opinions, satisfaction, or enthusiasm about ChatGPT.
-- Negative: Tweets expressing negative opinions, dissatisfaction, or criticism about ChatGPT.
-- Neutral: Tweets that do not convey any strong sentiment or opinion about ChatGPT.
-
-The dataset is provided in a CSV file format, with each entry containing the tweet text and its corresponding sentiment label.
-
-Here are some examples of the dataset:
-
-1. " ChatGPT about @kunalb11 - English essay writing is going to go for a toss! https:// t.co/8t2GKX3Lcl " ****=>**** ****Bad****
-2. " Me: How are you doing?\n\nChatGPT: As a language model trained by OpenAI, I don't have the ability to feel emotions or have experiences. I'm a computer program designed to provide information and answer questions to the best of my ability. Is there something else you'd like to ask? https:// t.co/R28Hk0WgAY " ****=>**** ****Good****
-3. " OpenAI ChatGPT: Optimizing Language Models for Dialogue https:// t.co/KrH1kX3sZ6 (https:// t.co/TbeOPjiX9v) " ****=>**** ****Neutral****
-
-## Project Phases
-
-The project consists of two phases:
-
-### Phase 1: Data Preprocessing and Word Embeddings
-
-In this phase, the following preprocessing steps are applied to clean and prepare the dataset:
-
-- Tokenization
-- Lemmatization
-- Removing links, mentions, stopwords, and non-words
-- Lowercasing the text
-- Word embeddings also are applied as one of the preprocessing steps to enhance the   representation of words in the dataset.
-  
-The dataset is then split into 80% for training and 20% for testing the classifier. 
-
-### Phase 2: Classifier Training and Evaluation
-
-In this phase, a sentiment analysis classifier is built and trained on the preprocessed dataset. Two models, CNN and LSTM, are used for classification. Each model is trained multiple times with different hyperparameters to optimize performance.
-
-The following outputs are generated:
-
-1. Accuracy of the trained model after testing on the testing set.
-2. Prediction of sentiment (positive, negative, or neutral) for new user input tweets using the trained model.
-3. A report that includes the models used, best hyperparameters for each model, and the accuracy for all trials. It also includes model architecture, hyperparameter details, and accuracy and loss graphs.
-
-## Majority of Data
-
-To gain insights into the sentiment distribution in the dataset, we analyzed the majority sentiment among the tweets. The majority sentiment classifies tweets as either positive, negative, or neutral based on the sentiment label that occurs most frequently. This analysis helps us understand the overall sentiment representation in the data.
-
-### Sentiment Distribution
-
-To visualize the sentiment distribution, we created a bar plot showing the number of tweets in each sentiment category. Here is the sentiment distribution based on the majority sentiment:
-
-<p align="center" margin="auto">
-    <kbd>
-<img align="center" 
-            src="./Images/MajorityOfTweets.png?raw=true"
-            alt="KhaledAshrafH" width=450px  style="border-radius: 20px;"/>
-    </kbd>
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+  <img src="https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white" alt="Keras" />
+  <img src="https://img.shields.io/badge/NLTK-154F5B?style=for-the-badge" alt="NLTK" />
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter" />
 </p>
 
-As seen in the plot, the majority sentiment in the dataset is negative, followed by positive and neutral sentiments.
+</div>
 
-## Model Performance
+---
 
-The project utilizes two models: CNN and LSTM, with each model trained multiple times (trials) to achieve high accuracy. 
+## 📖 About
 
-### Photo for Accuracy of CNN Trials
+This project performs sentiment analysis on tweets about ChatGPT, the language model developed by OpenAI. The dataset contains **219,294 tweets** collected over a month, and each tweet is labelled **good** (positive), **bad** (negative) or **neutral**. It was built for the *Natural Language Processing* course at FCAI, Cairo University.
 
-To provide a visual representation of the accuracy achieved in each trial of the CNN model, we created a bar plot. The plot displays the accuracy of each trial, making it easier to compare the performance of different trials. Here is the plot:
+## 🎯 Project Objectives
 
-<p align="center" margin="auto">
-    <kbd>
-<img align="center" 
-            src="./Images/CNN-Model(All-Trials-Accuracies).png?raw=true"
-            alt="KhaledAshrafH" width=450px  style="border-radius: 20px;"/>
-    </kbd>
+1. Practise text classification with deep-learning models and word embeddings.
+2. Build a sentiment classifier for ChatGPT tweets.
+3. Evaluate the classifier on a held-out testing set.
+4. Compare CNN and Bi-LSTM models across several hyper-parameter trials.
+5. Use the trained model to predict the sentiment of new tweets.
+
+## 🗂️ Dataset
+
+The data is a single CSV file (`original data/file.csv`) with the tweet text and its label.
+
+| Label | Meaning | Tweets |
+|---|---|---:|
+| 👎 **bad** | Negative opinions, dissatisfaction or criticism of ChatGPT | 107,796 |
+| 👍 **good** | Positive opinions, satisfaction or enthusiasm | 56,011 |
+| 😐 **neutral** | No strong sentiment or opinion | 55,487 |
+
+Some examples from the dataset:
+
+| Tweet | Label |
+|---|:-:|
+| ChatGPT about @kunalb11 - English essay writing is going to go for a toss! https://t.co/8t2GKX3Lcl | **bad** |
+| Me: How are you doing?\n\nChatGPT: As a language model trained by OpenAI, I don't have the ability to feel emotions or have experiences. … | **good** |
+| OpenAI ChatGPT: Optimizing Language Models for Dialogue https://t.co/KrH1kX3sZ6 | **neutral** |
+
+<p align="center">
+  <kbd><img src="Images/MajorityOfTweets.png" alt="Number of tweets per sentiment label" width="450" /></kbd>
 </p>
 
-The plot shows the accuracy achieved in each trial of the CNN model. The x-axis represents the trial number, while the y-axis represents the accuracy percentage. Each bar represents the accuracy achieved in a specific trial.
+Most tweets are negative, and the positive and neutral classes are close in size.
 
-### Photo for Accuracy of LSTM Trials
+## 🔬 Project Phases
 
-To visualize the accuracy achieved in each trial of the LSTM model, we created a bar plot. The plot allows for easy comparison of the performance of different trials. Here is the plot:
+### Phase 1: Pre-processing and word embeddings
 
-<p align="center" margin="auto">
-    <kbd>
-<img align="center" 
-            src="./Images/LSTM-Model(All-Trials-Accuracies).png?raw=true"
-            alt="KhaledAshrafH" width=450px  style="border-radius: 20px;"/>
-    </kbd>
+- Removing links, mentions, punctuation, stop-words and non-words
+- Lower-casing
+- Tokenisation and lemmatisation (NLTK)
+- Word embeddings with pre-trained **GloVe 6B 300d** vectors over a 32,000-word vocabulary
+
+The data is then split 80 / 20 into training and testing sets.
+
+### Phase 2: Training and evaluation
+
+Two model families are trained, each in five trials with different hyper-parameters:
+
+- **CNN**: Embedding → up to 3 × Conv1D (128 filters) → Dense → Softmax
+- **Bi-LSTM**: Embedding → (Conv1D) → Bidirectional LSTM (64–512 units) → Dense → Softmax
+
+Each trial reports accuracy, precision, recall and F1, with accuracy and loss curves. [`Report.pdf`](Report.pdf) documents every architecture, hyper-parameter and result.
+
+## 📊 Model Performance
+
+| Model | Best trial | Training accuracy | **Testing accuracy** |
+|---|---|---:|---:|
+| CNN | Trial 4 (trainable embeddings) | 97.7% | **90.5%** |
+| Bi-LSTM | Trial 5 (Conv1D + 256 units, Adam) | 96.8% | **91.1%** |
+
+<table>
+  <tr>
+    <th>CNN: accuracy per trial</th>
+    <th>Bi-LSTM: accuracy per trial</th>
+  </tr>
+  <tr>
+    <td><kbd><img src="Images/CNN-Model(All-Trials-Accuracies).png" alt="CNN accuracy for each trial" /></kbd></td>
+    <td><kbd><img src="Images/LSTM-Model(All-Trials-Accuracies).png" alt="Bi-LSTM accuracy for each trial" /></kbd></td>
+  </tr>
+</table>
+
+### Best CNN model (Trial 4)
+
+<p align="center">
+  <kbd><img src="Images/CNN%20Model%20Accuracy%20and%20Loss%20(Trial%20No._4).png" alt="CNN trial 4 accuracy and loss curves" width="650" /></kbd>
 </p>
 
-The plot displays the accuracy achieved in each trial of the LSTM model. The x-axis represents the trial number, and the y-axis represents the accuracy percentage. Each bar corresponds to the accuracy achieved in a specific trial.
+### Best Bi-LSTM model (Trial 5)
 
-### Best CNN Model
-
-The best accuracy is achieved in Trial-4:
-- Training Accuracy: 97.7%
-- Testing Accuracy: 90.5%
-
-<p align="center" margin="auto">
-    <kbd>
-<img align="center" 
-            src="./Images/CNN Model Accuracy and Loss (Trial No._4).png?raw=true"
-            alt="KhaledAshrafH" width=650  style="border-radius: 20px;"/>
-    </kbd>
-</p>
-<h1 align="center"></h1>
-
-### Best LSTM Model
-
-The best accuracy is achieved in Trial-5:
-- Training Accuracy: 96.8%
-- Testing Accuracy: 91.1%
-
-<p align="center" margin="auto">
-    <kbd>
-<img align="center" 
-            src="./Images/LSTM Model Accuracy and Loss (Trial No._5).png?raw=true"
-            alt="KhaledAshrafH" width=650  style="border-radius: 20px;"/>
-    </kbd>
+<p align="center">
+  <kbd><img src="Images/LSTM%20Model%20Accuracy%20and%20Loss%20(Trial%20No._5).png" alt="Bi-LSTM trial 5 accuracy and loss curves" width="650" /></kbd>
 </p>
 
-## Comparison of Trial Accuracies
+<details>
+<summary><b>All trials compared</b></summary>
+<br />
 
-The report includes detailed comparisons of the training trials for both CNN and LSTM models. Here are some measurements for each trial:
+| Trial | CNN train | CNN test | Bi-LSTM train | Bi-LSTM test |
+|---|---:|---:|---:|---:|
+| 1 | 94.6 | 79.0 | 95.6 | 90.7 |
+| 2 | 83.3 | 77.7 | 91.2 | 84.1 |
+| 3 | 94.4 | 80.1 | 87.5 | 85.8 |
+| 4 | **97.7** | **90.5** | 93.7 | 89.6 |
+| 5 | 94.6 | 79.75 | **96.8** | **91.1** |
 
-### CNN Model Trials Comparison Table
-
-<p align="center" margin="auto">
-    <kbd>
-<img align="center" 
-            src="./Images/CNN Table.png?raw=true"
-            alt="KhaledAshrafH" width=650  style="border-radius: 20px;"/>
-    </kbd>
-</p>
-<h1 align="center"></h1>
-
-### LSTM Model Trials Comparison Table
-
-<p align="center" margin="auto">
-    <kbd>
-<img align="center" 
-            src="./Images/LSTM Table.png?raw=true"
-            alt="KhaledAshrafH" width=650  style="border-radius: 20px;"/>
-    </kbd>
+<p align="center">
+  <kbd><img src="Images/CNN%20Table.png" alt="CNN trials comparison table" width="650" /></kbd>
+  <br /><br />
+  <kbd><img src="Images/LSTM%20Table.png" alt="Bi-LSTM trials comparison table" width="650" /></kbd>
 </p>
 
-## Dependencies
+</details>
 
-To run the code in the `FinalChatGPT_SentimentAnalysis.ipynb` notebook, the following dependencies are required:
+## 💡 Notes from the Experiments
 
-- pandas
-- numpy
-- seaborn
-- re
-- tensorflow
-- matplotlib
-- string
-- keras
-- nltk
+- `glove.6B.300d.txt` gave the best accuracy, compared with `glove.twitter` 200d and `glove.6B.100d`.
+- The vocabulary has 32,000 words. A run with 15,000 words gave almost the same accuracy.
+- Some models plateaued at a fixed accuracy, so they were trained for fewer epochs. Others could improve with more epochs, at the cost of much longer training.
 
-Make sure to install these dependencies before running the code. You can use the `pip install` command followed by the package name to install them.
+## 🛠️ Tech Stack
 
-## Additional Information
+| Area | Technologies |
+|---|---|
+| **Language** | Python 3 |
+| **Deep learning** | TensorFlow, Keras (Conv1D, Bidirectional LSTM) |
+| **NLP** | NLTK (tokenisation, lemmatisation, stop-words), GloVe 6B 300d embeddings |
+| **Data & viz** | pandas, NumPy, scikit-learn, Matplotlib, Seaborn |
+| **Environment** | Jupyter / Google Colab |
 
-- The word embedding used in this project is "glove.6B.300d.txt," which showed the best accuracy compared to other embedding files.
-- The dictionary used in the models contains 32,000 words. An experiment with 15,000 words was also conducted, resulting in similar accuracy.
+## 🚀 How to Use
 
-## How to Use
+1. Clone the repository and install the dependencies:
 
-1. Clone the project repository to your local machine.
-2. Make sure you have the required dependencies installed.
-3. Open the `FinalChatGPT_SentimentAnalysis.ipynb` notebook using Jupyter Notebook or any compatible environment.
-4. Run the code cells in the notebook sequentially to preprocess the data, train the models, and evaluate their performance.
-5. Refer to the report for a detailed analysis of the project, including model comparisons, hyperparameters, and accuracy results.
-6. Use the trained models to predict the sentiment of new tweets by providing them as input to the models.
-7. Enjoy exploring the sentiment analysis capabilities of the ChatGPT Sentiment Analysis project!
+   ```bash
+   git clone https://github.com/KhaledAshrafH/ChatGPT-Sentiment-Analysis.git
+   cd ChatGPT-Sentiment-Analysis
+   pip install tensorflow keras nltk pandas numpy scikit-learn matplotlib seaborn
+   python -m nltk.downloader punkt wordnet stopwords
+   ```
 
-## Conclusion
+2. Download **`glove.6B.300d.txt`** from the [Stanford GloVe page](https://nlp.stanford.edu/projects/glove/). The notebook loads it from `/content/` (Google Colab), so update the path if you run it locally.
+3. Open `FinalChatGPT_SentimentAnalysis.ipynb` in Jupyter or Google Colab and run the cells in order. They pre-process the data, then train and evaluate the models.
+4. The last cells classify a few sample tweets. To try your own text, change the `tweet` string in one of those cells and run it again.
 
-This project aims to perform sentiment analysis on tweets related to ChatGPT using machine learning models. By preprocessing the data, selecting appropriate models, training and optimizing them, and evaluating their performance, we can determine the best approach for sentiment analysis on ChatGPT tweets.
+See [`Report.pdf`](Report.pdf) for the full analysis.
 
-The results of this project will provide valuable insights into the sentiment distribution of ChatGPT tweets and offer a practical tool for analyzing the sentiment of new tweets. The sentiment analysis tool can be further enhanced and integrated into various applications to understand public opinion, customer feedback, and user sentiment regarding ChatGPT and related topics.
+## 🤝 Contributing
 
-For a more detailed report with all the trials and results, please refer to the full project report, which includes comprehensive information on each phase, model performance, hyperparameter optimization, and evaluation metrics.
+Contributions are welcome. If you find an issue or have an idea to improve the models' accuracy, open an issue or submit a pull request.
 
+## 👥 Team
 
-## Contributing
+| Name | GitHub |
+|---|---|
+| Khaled Ashraf Hanafy | [@KhaledAshrafH](https://github.com/KhaledAshrafH) |
+| Samah Moustafa Hussien | [@Samah-20190248](https://github.com/Samah-20190248) |
 
-Contributions to this project are welcome. If you find any issues or have suggestions for improvement, please open an issue or submit a pull request. Your contributions can help enhance the Accuracies of models.
+Thanks to **Dr. Hanaa Bayomi Ali** for supervising the NLP course at FCAI, Cairo University.
 
-## Team
+## 📄 License
 
-This Project was created by a team of two computer science students at Faculty of Computers and Artificial Intelligence Cairo University. The team members are:
+Distributed under the **MIT License**. See [`LICENSE.md`](LICENSE.md) for details.
 
-- [Khaled Ashraf Hanafy Mahmoud - 20190186](https://github.com/KhaledAshrafH).
-- [Samah Moustafa Hussien Mahmoud - 20190248](https://github.com/Samah-20190248).
+---
 
-## Acknowledgment
-
-This Project is based on Natural Language Processing (NLP) Course at Faculty of Computers and Artificial Intelligence Cairo University. We would like to thank Dr. Hanaa Bayomi Ali for his guidance and support throughout this course.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE.md).
-
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
