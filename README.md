@@ -166,7 +166,7 @@ Contributions are welcome. If you find an issue or have an idea to improve the m
 | Name | GitHub |
 |---|---|
 | Khaled Ashraf Hanafy | [@KhaledAshrafH](https://github.com/KhaledAshrafH) |
-| Samah Moustafa Hussien | [@Samah-20190248](https://github.com/Samah-20190248) |
+| Samah Moustafa Hussien | [@SamahMoustafa](https://github.com/SamahMoustafa) |
 
 Thanks to **Dr. Hanaa Bayomi Ali** for supervising the NLP course at FCAI, Cairo University.
 
